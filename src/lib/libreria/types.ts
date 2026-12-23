@@ -32,21 +32,7 @@ export type FollowerFile = {
   followers: Follower[];
 };
 
-export type VisitorLook = {
-  skin: string;
-  skinShadow: string;
-  hair: string;
-  hairDark: string;
-  cloth: string;
-  clothDark: string;
-  accent: string;
-  pants: string;
-  shoes: string;
-  hairStyle: number;
-  outfit: number;
-  accessory: number;
-  neon: boolean;
-};
+export type EmoteId = "book" | "sparkle" | "heart" | "music" | "dots";
 
 export type Actor = {
   id: string;
@@ -61,12 +47,16 @@ export type Actor = {
   dir: Dir;
   frame: number;
   anim: number;
+  walkPhase: number;
   path: Array<{ x: number; y: number }>;
   activity: ActivityId;
   activityTimer: number;
   bubble: string | null;
   bubbleTimer: number;
-  look?: VisitorLook;
+  emote: EmoteId | null;
+  emoteTimer: number;
+  spriteIndex: number;
+  scale: number;
   entering: boolean;
   leaving: boolean;
   highlight: boolean;

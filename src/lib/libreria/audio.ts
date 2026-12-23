@@ -23,6 +23,15 @@ export class ShopAudio {
     this.tone(1320, now + 0.08, 0.22, 0.04);
   }
 
+  async purr(): Promise<void> {
+    if (!this.enabled) return;
+    await this.ensure();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    this.tone(140, now, 0.28, 0.035);
+    this.tone(168, now + 0.12, 0.32, 0.028);
+  }
+
   private async ensure(): Promise<void> {
     if (!this.ctx) {
       const Ctor = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;

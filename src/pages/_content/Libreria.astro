@@ -8,6 +8,15 @@ import "../../styles/libreria.css";
 const lang = (Astro.currentLocale ?? "es") as Lang;
 const t = useTranslations(lang);
 const followersUrl = asset("/data/bookshop-followers.json");
+const shopAssets = {
+  bg: asset("/libreria/bookshop_bg.png"),
+  nyla: asset("/libreria/nyla.png"),
+  elowen: asset("/libreria/elowen.png"),
+  tsuki: asset("/libreria/tsuki.png"),
+  cat: asset("/libreria/cat.png"),
+  visitors: [1, 2, 3, 4, 5, 6].map((n) => asset(`/libreria/visitor_${n}.png`)),
+  layout: asset("/libreria/layout_metadata.json"),
+};
 ---
 
 <Layout title={t("meta.libreriaTitle")} description={t("meta.libreriaDesc")}>
@@ -46,8 +55,8 @@ const followersUrl = asset("/data/bookshop-followers.json");
           <canvas
             class="libreria-canvas"
             id="libreria-canvas"
-            width="1024"
-            height="704"
+            width="1280"
+            height="720"
             aria-label={t("libreria.canvasAria")}
           ></canvas>
         </div>
@@ -100,8 +109,8 @@ const followersUrl = asset("/data/bookshop-followers.json");
   </div>
 </Layout>
 
-<script define:vars={{ followersUrl, lang }}>
-  window.__LIBRERIA__ = { followersUrl, lang };
+<script define:vars={{ followersUrl, lang, shopAssets }}>
+  window.__LIBRERIA__ = { followersUrl, lang, shopAssets };
 </script>
 
 <script>
@@ -154,6 +163,7 @@ const followersUrl = asset("/data/bookshop-followers.json");
       audioToggle,
       lang: boot.lang === "en" ? "en" : "es",
       followersUrl: boot.followersUrl,
+      assets: boot.shopAssets,
     });
   }
 </script>
