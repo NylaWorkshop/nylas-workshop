@@ -1,0 +1,159 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import type { Lang } from "../../i18n/ui";
+import { localizePath, useTranslations } from "../../i18n/utils";
+import { asset } from "../../lib/paths";
+import "../../styles/libreria.css";
+
+const lang = (Astro.currentLocale ?? "es") as Lang;
+const t = useTranslations(lang);
+const followersUrl = asset("/data/bookshop-followers.json");
+---
+
+<Layout title={t("meta.libreriaTitle")} description={t("meta.libreriaDesc")}>
+  <div class="libreria-page">
+    <section class="libreria-hero">
+      <p class="banner-title">{t("libreria.kicker")}</p>
+      <h1 class="font-display gold-text mt-3 text-3xl md:text-4xl">{t("libreria.title")}</h1>
+      <p class="libreria-lead">{t("libreria.lead")}</p>
+    </section>
+
+    <section class="libreria-shell">
+      <div class="libreria-stage-wrap">
+        <div class="libreria-toolbar">
+          <form class="libreria-search" id="libreria-search">
+            <label class="sr-only" for="libreria-handle">{t("libreria.searchLabel")}</label>
+            <input
+              id="libreria-handle"
+              name="handle"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder={t("libreria.searchPlaceholder")}
+              size={12}
+            />
+            <button type="submit">{t("libreria.searchBtn")}</button>
+          </form>
+          <button class="libreria-audio" id="libreria-audio" type="button" aria-pressed="false">
+            {t("libreria.audio")}
+          </button>
+        </div>
+        <p class="libreria-status" id="libreria-status">{t("libreria.inspectHint")}</p>
+        <aside class="shop-card" id="libreria-card">
+          <p class="shop-card-role">{t("libreria.inspectHint")}</p>
+        </aside>
+        <div class="libreria-stage" id="libreria-stage">
+          <canvas
+            class="libreria-canvas"
+            id="libreria-canvas"
+            width="1024"
+            height="704"
+            aria-label={t("libreria.canvasAria")}
+          ></canvas>
+        </div>
+      </div>
+
+      <aside class="libreria-side">
+        <section class="card-frame guest-book is-collapsed" id="guest-book">
+          <div class="flex items-center justify-between gap-3">
+            <h2>{t("libreria.guestbook")}</h2>
+            <button
+              class="guest-toggle"
+              id="guest-toggle"
+              type="button"
+              data-open={t("libreria.guestbookToggle")}
+              data-close={t("libreria.guestbookClose")}
+            >
+              {t("libreria.guestbookToggle")}
+            </button>
+          </div>
+          <div class="guest-body">
+            <p class="guest-meta">
+              {t("libreria.guestbookCount")}: <strong id="guest-count">—</strong>
+            </p>
+            <p class="guest-meta">
+              {t("libreria.guestbookUpdated")}: <span id="guest-updated">—</span>
+            </p>
+            <p class="guest-meta">{t("libreria.guestbookLatest")}</p>
+            <ul class="guest-list" id="guest-list"></ul>
+            <a
+              class="btn-gold guest-cta"
+              href="https://x.com/NylaKatsuki"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("libreria.followCta")}
+            </a>
+          </div>
+        </section>
+
+        <section class="card-frame libreria-note">
+          <p>{t("libreria.note")}</p>
+          <p class="mt-3">
+            <a class="text-gold underline decoration-gold/50 underline-offset-4" href={localizePath(lang, "/bookstore")}>
+              {t("libreria.loreLink")}
+            </a>
+          </p>
+        </section>
+      </aside>
+    </section>
+  </div>
+</Layout>
+
+<script define:vars={{ followersUrl, lang }}>
+  window.__LIBRERIA__ = { followersUrl, lang };
+</script>
+
+<script>
+  import { bootLibreria } from "../../lib/libreria/engine";
+
+  const boot = window.__LIBRERIA__;
+  const canvas = document.getElementById("libreria-canvas");
+  const stage = document.getElementById("libreria-stage");
+  const card = document.getElementById("libreria-card");
+  const searchForm = document.getElementById("libreria-search");
+  const searchInput = document.getElementById("libreria-handle");
+  const searchStatus = document.getElementById("libreria-status");
+  const guestCount = document.getElementById("guest-count");
+  const guestUpdated = document.getElementById("guest-updated");
+  const guestList = document.getElementById("guest-list");
+  const audioToggle = document.getElementById("libreria-audio");
+  const guestBook = document.getElementById("guest-book");
+  const guestToggle = document.getElementById("guest-toggle");
+
+  guestToggle?.addEventListener("click", () => {
+    const collapsed = guestBook?.classList.toggle("is-collapsed") ?? true;
+    guestToggle.textContent = collapsed
+      ? (guestToggle.dataset.open ?? "Abrir")
+      : (guestToggle.dataset.close ?? "Cerrar");
+  });
+
+  if (
+    boot &&
+    canvas instanceof HTMLCanvasElement &&
+    stage &&
+    card &&
+    searchForm instanceof HTMLFormElement &&
+    searchInput instanceof HTMLInputElement &&
+    searchStatus &&
+    guestCount &&
+    guestUpdated &&
+    guestList &&
+    audioToggle instanceof HTMLButtonElement
+  ) {
+    bootLibreria({
+      canvas,
+      stage,
+      card,
+      searchForm,
+      searchInput,
+      searchStatus,
+      guestCount,
+      guestUpdated,
+      guestList,
+      audioToggle,
+      lang: boot.lang === "en" ? "en" : "es",
+      followersUrl: boot.followersUrl,
+    });
+  }
+</script>

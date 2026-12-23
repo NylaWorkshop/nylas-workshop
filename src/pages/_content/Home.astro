@@ -4,6 +4,7 @@ import XFeed from "../../components/XFeed.astro";
 import type { Lang } from "../../i18n/ui";
 import { localizePath, useTranslations } from "../../i18n/utils";
 import { asset } from "../../lib/paths";
+import "../../styles/libreria.css";
 
 const lang = (Astro.currentLocale ?? "es") as Lang;
 const t = useTranslations(lang);
@@ -16,6 +17,7 @@ const pillars = [
 
 const sections = [
   { href: "/bookstore", label: t("nav.bookstore"), icon: "book" as const },
+  { href: "/libreria", label: t("nav.libreria"), icon: "book" as const },
   { href: "/music", label: t("nav.music"), icon: "music" as const },
   { href: "/stories", label: t("nav.stories"), icon: "feather" as const },
   { href: "/games", label: t("nav.games"), icon: "gamepad" as const },
@@ -111,6 +113,24 @@ const sections = [
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="home-libreria">
+    <a class="card-frame home-libreria-card" href={localizePath(lang, "/libreria")}>
+      <img
+        src={asset("/bookstore/nylas_bookstore.png")}
+        alt={t("home.libreria.imageAlt")}
+      />
+      <div class="home-libreria-copy">
+        <p class="banner-title">{t("home.libreria.kicker")}</p>
+        <h2 class="font-display gold-text mt-4 text-2xl md:text-[1.85rem]">{t("home.libreria.title")}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted md:text-base">{t("home.libreria.lead")}</p>
+        <p class="home-libreria-live" id="home-libreria-live" data-template={t("home.libreria.live")}>
+          {t("home.libreria.live").replace("{0}", "…")}
+        </p>
+        <span class="btn-gold mt-6">{t("home.libreria.cta")}</span>
+      </div>
+    </a>
   </section>
 
   <section class="relative mx-auto max-w-6xl px-5 pt-6 md:pt-10">
@@ -210,3 +230,17 @@ const sections = [
 
   <XFeed />
 </Layout>
+
+<script define:vars={{ followersUrl: asset("/data/bookshop-followers.json") }}>
+  const live = document.getElementById("home-libreria-live");
+  const template = live?.dataset.template ?? "";
+  fetch(followersUrl)
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error("followers"))))
+    .then((data) => {
+      const count = Array.isArray(data?.followers) ? data.followers.length : 0;
+      if (live) live.textContent = template.replace("{0}", String(count));
+    })
+    .catch(() => {
+      if (live) live.textContent = template.replace("{0}", "—");
+    });
+</script>

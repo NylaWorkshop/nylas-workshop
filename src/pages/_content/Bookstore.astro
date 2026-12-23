@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CharacterEntry from "../../components/CharacterEntry.astro";
 import Filigree from "../../components/Filigree.astro";
 import type { Lang } from "../../i18n/ui";
-import { useTranslations } from "../../i18n/utils";
+import { localizePath, useTranslations } from "../../i18n/utils";
 import { characters, localizeCharacter } from "../../data/characters";
 import { asset } from "../../lib/paths";
 
@@ -50,6 +50,9 @@ const story = [
         </p>
         <p class="font-display mt-8 text-gold">{t("bookstore.welcome1")}</p>
         <p class="font-display text-gold">{t("bookstore.welcome2")}</p>
+        <p class="mt-6">
+          <a class="btn-gold" href={localizePath(lang, "/libreria")}>{t("home.libreria.cta")}</a>
+        </p>
       </div>
       <Filigree flip />
     </div>
