@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-25T02:53:08.361905Z",
+  "updatedAt": "2026-12-25T11:03:04.467958Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1060639955423322112",
+      "username": "ukwrdr",
+      "name": "Alan Bertrand"
+    },
     {
       "id": "1488161971195240451",
       "username": "KVettel93",
