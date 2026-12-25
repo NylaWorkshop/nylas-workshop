@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-25T01:33:10.784476Z",
+  "updatedAt": "2026-12-25T02:03:03.454228Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1638942624",
+      "username": "Funtal222",
+      "name": "Fulanito de Tal"
+    },
     {
       "id": "1580626795082223616",
       "username": "NeonPeltStudio",
