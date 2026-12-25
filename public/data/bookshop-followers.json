@@ -1,7 +1,17 @@
 {
-  "updatedAt": "2026-12-25T01:03:06.845027Z",
+  "updatedAt": "2026-12-25T01:33:10.784476Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1580626795082223616",
+      "username": "NeonPeltStudio",
+      "name": "Neon Pelt Studio"
+    },
+    {
+      "id": "137232612",
+      "username": "FerdinandLudens",
+      "name": "FerdinandLudens"
+    },
     {
       "id": "2073079823832842240",
       "username": "AidanGreenebfu",
