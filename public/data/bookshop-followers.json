@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-25T02:03:03.454228Z",
+  "updatedAt": "2026-12-25T02:53:08.361905Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1488161971195240451",
+      "username": "KVettel93",
+      "name": "Kevin93"
+    },
     {
       "id": "1638942624",
       "username": "Funtal222",
