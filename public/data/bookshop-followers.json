@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-25T16:03:05.124546Z",
+  "updatedAt": "2026-12-25T16:33:06.817062Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "2028730696068702208",
+      "username": "LuisSerna2398",
+      "name": "Luis Serna"
+    },
     {
       "id": "2135778844887908352",
       "username": "dandankdan",
