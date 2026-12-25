@@ -14,6 +14,12 @@ export type XPost = {
 
 export const xPosts: XPost[] = [
   {
+    id: "2136222001601597591",
+    text: "Black velvet, ripped stockings, silver chains and a little Christmas bell… I think I finally figured out how to do this whole festive thing! 🦊\n\nNow, the question is… have you been naughty or nice this year?\n\nActually, don't answer that. I know my audience. 🤍",
+    createdAt: "2026-12-24T22:06:28Z",
+    image: "/x/2136222001601597591.jpg",
+  },
+  {
     id: "2136206549122953479",
     text: "Remember that a book is always a good Christmas gift!✨",
     createdAt: "2026-12-24T21:05:04Z",
@@ -42,11 +48,5 @@ export const xPosts: XPost[] = [
     text: "Good afternoon, troublemakers ~ 🦊☕\nI hope you’re all having a wonderful #MetalMondayAI! You know... it never ceases to amaze me how easy it is to lose a guitar pick. It’s like witchcraft, I swear! Stay metal!🤍",
     createdAt: "2026-12-21T15:36:18Z",
     image: "/x/2135036647435649179.jpg",
-  },
-  {
-    id: "2134728007461834909",
-    text: "Good afternoon, y'all!🦊☕\nToday has been quite a cold day. I love cold days—it seems like coffee tastes better, don’t you think?🤍",
-    createdAt: "2026-12-20T19:09:52Z",
-    image: "/x/2134728007461834909.jpg",
   },
 ];
