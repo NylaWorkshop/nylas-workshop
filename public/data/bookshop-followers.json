@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-25T16:53:08.793912Z",
+  "updatedAt": "2026-12-25T19:13:06.560343Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "2131173486097768448",
+      "username": "aetherinkart",
+      "name": "Aether Ink Studio"
+    },
     {
       "id": "1851837490950238208",
       "username": "DavidB65036",
