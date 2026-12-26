@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T22:53:09.196133Z",
+  "updatedAt": "2026-12-26T23:03:03.629213Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1207467452138848256",
+      "username": "HoloGamers",
+      "name": "❄️HoloGamers❄️"
+    },
     {
       "id": "1521972849937842176",
       "username": "Daniel414126",
