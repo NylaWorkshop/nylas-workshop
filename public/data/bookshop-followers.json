@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T04:23:02.102313Z",
+  "updatedAt": "2026-12-26T04:33:01.995545Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1713467043918327808",
+      "username": "Tae_Sanake",
+      "name": "Darius"
+    },
     {
       "id": "2135098619967516672",
       "username": "Domin8exe",
