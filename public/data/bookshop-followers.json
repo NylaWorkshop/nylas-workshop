@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T06:33:19.537733Z",
+  "updatedAt": "2026-12-26T06:43:10.059182Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1937068789826527232",
+      "username": "TheCrippler2004",
+      "name": "RabidWolverine2004"
+    },
     {
       "id": "1823318755335892992",
       "username": "Cherokexx",
