@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T01:43:17.576577Z",
+  "updatedAt": "2026-12-26T02:13:07.948814Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "2101191400083845120",
+      "username": "thunder_scapade",
+      "name": "Thunder Locus"
+    },
     {
       "id": "1295419788672380928",
       "username": "Karim99395200",
