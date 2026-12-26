@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T02:43:09.148258Z",
+  "updatedAt": "2026-12-26T03:13:16.877883Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1785966807402061824",
+      "username": "AbyssThePegasus",
+      "name": "Abyss The Dark Pegasus"
+    },
     {
       "id": "1969869085698846720",
       "username": "Sir_Genk1",
