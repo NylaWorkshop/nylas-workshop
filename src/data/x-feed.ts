@@ -14,6 +14,12 @@ export type XPost = {
 
 export const xPosts: XPost[] = [
   {
+    id: "2136599004930601289",
+    text: "«Gracias por todas las historias que compartimos. Ha sido un placer ser vuestra librera.» 🖤\n\n— Nyla",
+    createdAt: "2026-12-25T23:04:33Z",
+    image: "/x/2136599004930601289.jpg",
+  },
+  {
     id: "2136222001601597591",
     text: "Black velvet, ripped stockings, silver chains and a little Christmas bell… I think I finally figured out how to do this whole festive thing! 🦊\n\nNow, the question is… have you been naughty or nice this year?\n\nActually, don't answer that. I know my audience. 🤍",
     createdAt: "2026-12-24T22:06:28Z",
@@ -42,11 +48,5 @@ export const xPosts: XPost[] = [
     text: "Good afternoon, y'all!🐱☕\nIt seems Tsuki is summoning strange entities again. Damn it—I hate it when they come into my bookstore with their hooves covered in snow!🖤",
     createdAt: "2026-12-22T14:46:27Z",
     image: "/x/2135386490708648402.jpg",
-  },
-  {
-    id: "2135036647435649179",
-    text: "Good afternoon, troublemakers ~ 🦊☕\nI hope you’re all having a wonderful #MetalMondayAI! You know... it never ceases to amaze me how easy it is to lose a guitar pick. It’s like witchcraft, I swear! Stay metal!🤍",
-    createdAt: "2026-12-21T15:36:18Z",
-    image: "/x/2135036647435649179.jpg",
   },
 ];
