@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T21:23:09.766761Z",
+  "updatedAt": "2026-12-26T21:33:04.762523Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "2119265324113575936",
+      "username": "Shiragzlx",
+      "name": "Shira"
+    },
     {
       "id": "2136568638962286592",
       "username": "ElaraKingFalcon",
