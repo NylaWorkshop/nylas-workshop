@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-26T06:43:10.059182Z",
+  "updatedAt": "2026-12-26T06:53:15.296584Z",
   "account": "NylaKatsuki",
   "followers": [
+    {
+      "id": "1529054312122437632",
+      "username": "Da_Boi_Chronos",
+      "name": "The Cosmic Boys"
+    },
     {
       "id": "1937068789826527232",
       "username": "TheCrippler2004",
